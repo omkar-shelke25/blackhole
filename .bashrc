@@ -29,3 +29,10 @@ kubectl() {
   fi
   command kubectl "$@"
 }
+
+# ---- k alias + tab completion ----
+alias k=kubectl
+if ! declare -F __start_kubectl >/dev/null; then
+  source <(command kubectl completion bash 2>/dev/null)
+fi
+complete -o default -F __start_kubectl k
